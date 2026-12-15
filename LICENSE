@@ -1,0 +1,12 @@
+# License
+
+**Documentation** (README.md, DEFINITION.md, STATUS.md, docs/, blog/, and all `*.md` outside `formalization/`):
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+(Chosen to match the license of Googology Wiki community content.)
+
+**Formalisation code** (files under `formalization/` that are source code, e.g. `*.v`, `*.lean`, `_CoqProject`, `Makefile`, `lakefile`):
+MIT License — https://opensource.org/licenses/MIT
+
+The README files inside `formalization/` are documentation and fall under CC BY-SA 4.0 until they are replaced by code.
+
+Attribution: if you reuse the definition, please cite the repository and keep the STATUS.md grading attached to any restatement of the claims.
