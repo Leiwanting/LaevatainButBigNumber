@@ -1,0 +1,12 @@
+name = "laevatain"
+version = "0.1.0"
+defaultTargets = ["Laevatain"]
+
+# Bare-Lean only: NO mathlib, NO lake packages, NO network at build time.
+# The 27 .lean files are root-level modules imported by short name
+# (e.g. `import F1_Syntax`), hence srcDir = "." and roots = ["F1_Assign", "F1_Enum", "F1_EnumExact", "F1_Syntax", "F2_Nam", "F2_RR", "F2_Sat", "F3_Adequate", "F3_Hierarchy", "F3_Interpretation", "F3_Lambda123", "F3_Lambda23Sem", "F3_LambdaChain", "F3_Monotonicity", "F4_AdequateInstance", "F4_ChainFirst", "F4_ConcreteStep", "F4_Elementary", "F4_FullChain", "F4_Garden", "F4_Resident", "F4_SemanticInstances", "F4_TGAxioms", "F4_Tower", "F4_ZFAlgebra", "F4_ZFSet", "F4_ZFSetExt"].
+[[lean_lib]]
+name = "Laevatain"
+srcDir = "."
+roots = ["F1_Assign", "F1_Enum", "F1_EnumExact", "F1_Syntax", "F2_Nam", "F2_RR", "F2_Sat", "F3_Adequate", "F3_Hierarchy", "F3_Interpretation", "F3_Lambda123", "F3_Lambda23Sem", "F3_LambdaChain", "F3_Monotonicity", "F4_AdequateInstance", "F4_ChainFirst", "F4_ConcreteStep", "F4_Elementary", "F4_FullChain", "F4_Garden", "F4_Resident", "F4_SemanticInstances", "F4_TGAxioms", "F4_Tower", "F4_ZFAlgebra", "F4_ZFSet", "F4_ZFSetExt"]
+leanOptions = { linter.unusedVariables = true }
