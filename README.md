@@ -31,6 +31,16 @@ Rayo's Number = R₁(10^100)  <  L  ≪  F₇ ≈ R_{ζ₀}⁶³(10^100)  <  Λ�
 | [docs/PUBLISHING.md](docs/PUBLISHING.md) | **投稿与发布流程**（googology 社区惯例、source 规则、审查应对） |
 | [blog/draft.md](blog/draft.md) | 叙述版博客草稿，用于社区首发与讨论 |
 | [formalization/](formalization/README.md) | 形式化占位目录与路线图（Coq / Lean） |
+| [native_check/](native_check/README.md) | 独立 C++ 数值交叉验证（第三条路线，非证明） |
+
+## 形式化构建与 CI
+
+- **Lean**：`formalization/lean/lean-toolchain` 固定 `leanprover/lean4:v4.20.0`；`lakefile.toml` 声明裸 Lean 库（无 mathlib、无 lake 联网）。`cd formalization/lean && lake build` 编译全部模块。
+- **Coq**：`formalization/coq/All.v` 为 16 个 `.v` 的单一加载链，用 jsCoq SDK 内核检查；F1/F2 退出、F3 语法+组合侧到顶、`F4_ConcreteStep.v`/`F4_AdequateInstance.v`/`F4_TowerSkeleton.v`/`F4_StructuralBarrier.v` 给出退化模型 G1′ 可居留实例、真实步 G2 闭合与 G1′ 证伪、轻量塔组合骨架对账、以及不动点刻画的结构化推广；`F4_AdequateInstance.v` 闭合真实层次步 G2 并证出该实例下 G1′ 不可居留，`F4_TowerSkeleton.v` 做轻量塔纯组合骨架交叉对账（非第二座塔），命令见 `formalization/coq/README.md`。
+- **Native 数值交叉验证**：`native_check/checker.cpp` 用 g++ 11.4.0（CI 另用 clang++）把 F1 编码、F2 `satStr`/`RR`、F3 `Rk` 递推与 A 级 toy 实例在小预算下重算成真实数字，12 项检查全绿、`Rk` 表出现第一个真实增长台阶（`Rk2=2`）；详见该目录 README（**非证明**，不替代 Lean/Coq 定理）。
+- **CI**：`.github/workflows/ci.yml` 跑 Lean 全量编译、负例对照、禁止项卫生（无 `axiom` / `sorry` / `import Mathlib`）与 `STATUS.md` 15 条等级行数校验；Native job 做 g++/clang++ 双编 + 数值检查 + 负例控制；Coq job 为 best-effort（jsCoq SDK 布局不固定）。
+- **资源获取通道（实测约定）**：整仓源码/目录用 `https://codeload.github.com/<owner>/<repo>/tar.gz/refs/tags/<tag>` 可整包自取且稳定，已实测两例：mathlib4 v4.20.0（18,081,244 字节、sha256 `c58365ba…`，与用户代下的 `mathlib4-4.20.0.tar.gz` 逐字节一致）、**llvm/llvm-project `llvmorg-23.1.8`（277,561,125 字节、197267 条目、gzip 完整）**；`api.github.com` 查 tag 亦通。单文件源码用 `https://raw.githubusercontent.com/<owner>/<repo>/<tag>/<path>` 时通时断，不稳。腾讯 Ubuntu 镜像（`mirrors.tencent.com`）的 `apt-get download` 可下 `.deb` 包组，已实测解出可用 `clang++ 14.0.0` 并与 g++ 双编结果逐字节一致。**挂在 GitHub Releases 的资产**（`.tar.zst` / `.tar.xz` 预编译工具链等，302 到资源域名）与 `cache.mathlib.org` 仍取不到（403），只能由用户代下后传入；但这类包对本仓库结论非必需（见 `native_check/README.md`）。给链接时优先 codeload / raw 格式，Release 资产直接给本地文件。
+- 以上纯属**复现性改善**，不改变 `STATUS.md` 任何断言等级。
 
 **记号约定**：对角化算子统一写 `RR`（`RRᵏ` 为复合 k 次）；`Θ` 只保留给 `Λ₃` 的 Henkin 常数族，避免撞名。
 
